@@ -12,6 +12,8 @@ const PRESETS = [
   { id: 'maximal', icon: Rocket }
 ]
 
+const SEGMENT_ORDER = ['system', 'windows', 'data', 'recovery']
+
 export function ManualSection() {
   const { t } = useI18n()
   const steps = t('manual.steps')
@@ -114,28 +116,32 @@ export function PartitionSection() {
       {wipes ? (
         <>
           <div className="disk" role="img" aria-label={t('partition.mode')}>
-            {['system', 'windows', 'data', 'recovery'].map((key) => {
+            {SEGMENT_ORDER.map((key) => {
               const segment = layout.find((item) => item.key === key)
               const width = segment ? segment.width : 0
+              const name = t(`partition.seg.${key}`)
               return (
                 <div
                   key={key}
                   className={`disk-seg seg-${key}`}
                   style={{ width: `${width}%` }}
-                  title={segment ? `${t(`partition.seg.${key}`)} \u00b7 ${segment.size}` : undefined}
+                  title={segment ? `${name} · ${segment.size}` : undefined}
                 >
-                  {width >= 12 ? t(`partition.seg.${key}`) : null}
+                  {width >= 12 ? name : null}
                 </div>
               )
             })}
           </div>
           <div className="disk-legend">
-            {layout.map((segment) => (
-              <span key={segment.key}>
-                <i className={`dot seg-${segment.key}`} />
-                {t(`partition.seg.${segment.key}`)} \u00b7 {segment.size}
-              </span>
-            ))}
+            {layout.map((segment) => {
+              const name = t(`partition.seg.${segment.key}`)
+              return (
+                <span key={segment.key}>
+                  <i className={`dot seg-${segment.key}`} />
+                  {name} · {segment.size}
+                </span>
+              )
+            })}
           </div>
           <p className="warn">
             <AlertTriangle size={15} />

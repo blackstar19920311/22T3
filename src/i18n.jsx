@@ -11,7 +11,7 @@ const dict = {
       presets: 'Előbeállítások',
       system: 'Rendszer',
       partition: 'Particionálás',
-      bypass: 'Követelmények megkerulése',
+      bypass: 'Követelmények megkerülése',
       wifi: 'Wi-Fi',
       user: 'Felhasználó',
       personalization: 'Személyre szabás',
@@ -25,12 +25,12 @@ const dict = {
       steps: [
         'Válassz egy előbeállítást, majd finomhangold a szekciókat.',
         'Kattints az „XML Generálása” gombra, a kód a jobb oldali panelen jelenik meg.',
-        'Töltsd le a fájlt, és másold az autounattend.xml néven a telepítő USB gyökerébe.'
+        'Töltsd le a fájlt, és másold autounattend.xml néven a telepítő USB gyökerébe.'
       ],
       note: 'A telepítő automatikusan beolvassa a válaszfájlt, így a Windows 11 25H2 telepítés végig kérdés nélkül lefut.'
     },
     presets: {
-      desc: 'Kiindulási csomag. Bármelyik beállítás utána szabadon módosítható.',
+      desc: 'Kiindulási csomag. Minden beállítás utána is szabadon módosítható.',
       vanilla: { name: 'Alap (Vanilla)', desc: 'Csak a telepítés automatizálása, semmilyen extra tweak.' },
       recommended: {
         name: 'Ajánlott (Optimalizált)',
@@ -57,10 +57,10 @@ const dict = {
     },
     bypass: {
       desc: 'Nem támogatott hardveren történő telepítéshez.',
-      tpm: 'TPM 2.0 megkerulése',
-      secureBoot: 'SecureBoot megkerulése',
-      ramDiskCpu: 'RAM/Disk/CPU check megkerulése',
-      nro: 'Kötelező online fiók megkerulése (BypassNRO)'
+      tpm: 'TPM 2.0 megkerülése',
+      secureBoot: 'SecureBoot megkerülése',
+      ramDiskCpu: 'RAM/Disk/CPU check megkerülése',
+      nro: 'Kötelező online fiók megkerülése (BypassNRO)'
     },
     wifi: {
       desc: 'A telepítés után automatikusan csatlakozó hálózat.',
@@ -81,7 +81,7 @@ const dict = {
       darkMode: 'Sötét mód bekapcsolása a Windowson',
       fileExt: 'Fájlkiterjesztések megjelenítése',
       hiddenFiles: 'Rejtett fájlok megjelenítése',
-      oemStart: 'Start menü OEM ikonok takárítása'
+      oemStart: 'Start menü OEM ikonok takarítása'
     },
     privacy: {
       desc: 'Adatgyűjtés és zavaró elemek kikapcsolása.',
@@ -115,12 +115,7 @@ const dict = {
       domainPassword: 'Jelszó'
     },
     action: { reset: 'Visszaállítás', generate: 'XML Generálása' },
-    preview: {
-      copy: 'Másolás',
-      download: 'Letöltés',
-      lines: 'sor',
-      target: 'Windows 11 25H2'
-    },
+    preview: { copy: 'Másolás', download: 'Letöltés', lines: 'sor', target: 'Windows 11 25H2' },
     toast: {
       successTitle: 'Kész',
       errorTitle: 'Hiba',
